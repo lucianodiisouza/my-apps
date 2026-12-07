@@ -355,6 +355,7 @@ ${og ? `<meta property="og:image" content="${og}">\n<meta name="twitter:card" co
 <link rel="stylesheet" href="${CSS}">
 <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 ${ld.map(jsonLd).join("\n")}
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body${home ? ' class="home"' : ""}>
 <a class="skip" href="#conteudo">${t.skip}</a>
