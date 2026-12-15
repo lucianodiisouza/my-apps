@@ -135,12 +135,7 @@ if (rows) {
     });
   }
 
-  search.addEventListener("input", () => {
-    if (search.value && rows.getBoundingClientRect().top > window.innerHeight) {
-      document.getElementById("apps").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    apply();
-  });
+  search.addEventListener("input", apply);
 
   document.getElementById("clear").addEventListener("click", () => {
     search.value = "";
@@ -151,7 +146,8 @@ if (rows) {
   document.addEventListener("keydown", (e) => {
     if (e.key === "/" && document.activeElement !== search && !e.metaKey && !e.ctrlKey) {
       e.preventDefault();
-      search.focus();
+      search.focus({ preventScroll: true });
+      search.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   });
 }

@@ -385,11 +385,6 @@ function header(loc, home, otherUrl) {
 <a href="${AUTHOR.social[0].url}" rel="me">YouTube</a>
 </nav>
 <div class="top-tools">
-${home ? `<label class="search">
-<span class="sr">${t.search}</span>
-${I.search}
-<input id="search" type="search" placeholder="${t.searchPh}" autocomplete="off">
-</label>` : ""}
 <a class="tool lang" href="${otherUrl}" hreflang="${LOC[other].lang}" lang="${LOC[other].lang}" data-lang="${other}" aria-label="${t.switchLangLabel}">${I.globe}<span>${t.switchLang}</span></a>
 <button class="tool theme" type="button" aria-label="${t.theme}" title="${t.theme}">${I.moon}${I.sun}</button>
 </div>
@@ -576,6 +571,11 @@ ${I.arrow}
 <section id="apps" class="all" aria-labelledby="todos">
 <div class="wrap">
 <div class="sec-head"><h2 id="todos" class="h-lg">${t.allApps}</h2><span class="muted" id="count">${sorted.length} apps</span></div>
+<label class="search">
+<span class="sr">${t.search}</span>
+${I.search}
+<input id="search" type="search" placeholder="${t.searchPh}" autocomplete="off">
+</label>
 <nav class="tabs" aria-label="${t.categories}">
 <a href="${homeUrl(loc)}#apps" data-cat="" aria-current="true">${t.all} <span>${sorted.length}</span></a>
 ${CATEGORIES.map((c) => {
